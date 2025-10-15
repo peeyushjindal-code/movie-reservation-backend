@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  show_time: one
+  seat_row: one
+  seat_number: 1
+  is_available: false
+  price: 1.5
+
+two:
+  show_time: two
+  seat_row: two
+  seat_number: 1
+  is_available: false
+  price: 1.5

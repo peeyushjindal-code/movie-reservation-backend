@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  description: MyText
+  poster: MyString
+  location: MyString
+  lat: 1.5
+  long: 1.5
+  map_url: MyString
+  state: MyString
+  city: MyString
+  country: MyString
+  address: MyString
+
+two:
+  title: MyString
+  description: MyText
+  poster: MyString
+  location: MyString
+  lat: 1.5
+  long: 1.5
+  map_url: MyString
+  state: MyString
+  city: MyString
+  country: MyString
+  address: MyString
