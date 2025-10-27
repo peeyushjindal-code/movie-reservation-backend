@@ -10,9 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_15_064922) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_24_060401) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "languages", force: :cascade do |t|
+    t.string "language"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "movie_languages", force: :cascade do |t|
+    t.bigint "movie_id", null: false
+    t.bigint "language_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["language_id"], name: "index_movie_languages_on_language_id"
+    t.index ["movie_id"], name: "index_movie_languages_on_movie_id"
+  end
 
   create_table "movies", force: :cascade do |t|
     t.string "title"
@@ -81,14 +96,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_15_064922) do
   end
 
   create_table "show_times", force: :cascade do |t|
-    t.bigint "movie_id", null: false
     t.bigint "theater_screen_id", null: false
-    t.string "language"
     t.date "show_date"
     t.time "show_time"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["movie_id"], name: "index_show_times_on_movie_id"
+    t.bigint "movie_language_id"
+    t.index ["movie_language_id"], name: "index_show_times_on_movie_language_id"
     t.index ["theater_screen_id"], name: "index_show_times_on_theater_screen_id"
   end
 
@@ -142,6 +156,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_15_064922) do
     t.string "role", default: "user", null: false
   end
 
+  add_foreign_key "movie_languages", "languages"
+  add_foreign_key "movie_languages", "movies"
   add_foreign_key "ratings", "movies"
   add_foreign_key "ratings", "users"
   add_foreign_key "reservations", "users"
@@ -150,7 +166,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_15_064922) do
   add_foreign_key "show_seats", "screen_rows"
   add_foreign_key "show_seats", "show_times"
   add_foreign_key "show_seats", "users", column: "selected_by_id"
-  add_foreign_key "show_times", "movies"
+  add_foreign_key "show_times", "movie_languages"
   add_foreign_key "show_times", "theater_screens"
   add_foreign_key "theater_screens", "theaters"
   add_foreign_key "transactions", "reservations"

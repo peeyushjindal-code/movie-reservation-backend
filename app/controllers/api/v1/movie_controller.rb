@@ -43,17 +43,30 @@ class Api::V1::MovieController < ApplicationController
       show_times_query.where(theater_screen_id: screen_ids)
     end
     
-    show_times = show_times_query.select(:movie_id).distinct
+    show_times = show_times_query.select(:movie_language_id).distinct
     if show_times.empty?
       render json: { errors: ['No active Movies'] }, status: :not_found
     else
-      movie_ids = show_times.pluck(:movie_id)
+      movie_language_ids = show_times.pluck(:movie_language_id)
 
-      movies = Movie.where(id: movie_ids)
-      if movies.empty?
-        render json: { errors: ['No Movie Found'] }, status: :not_found
+      movie_languages_query = MovieLanguage.where(id: movie_language_ids)
+
+      if params[:language_id].present?
+        movie_languages_query.where(language_id: params[:language_id])
+      end
+
+      movie_languages = movie_languages_query.select(:movie_id).distinct
+
+      if movie_languages.empty?
+        render json: { errors: [No Active Movie Found] }, status: :not_found
       else
-        render json: { movies: movies }, status: :ok
+        movie_ids = movie_languages.pluck(:movie_id)
+        movies = Movie.where(id: movie_ids)
+        if movies.empty?
+          render json: { errors: ['No Movie Found'] }, status: :not_found
+        else
+          render json: { movies: movies }, status: :ok
+        end
       end
     end
   end
@@ -67,7 +80,6 @@ class Api::V1::MovieController < ApplicationController
       :poster,
       :release_date,
       genre: [],
-      language: [],
       tags: []
     )
   end
@@ -79,7 +91,6 @@ class Api::V1::MovieController < ApplicationController
       :poster,
       :release_date,
       genre: [],
-      language: [],
       tags: []
     )
   end

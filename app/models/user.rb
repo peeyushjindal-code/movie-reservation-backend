@@ -1,6 +1,9 @@
 class User < ApplicationRecord
   has_secure_password
 
+  has_many :ratings
+  has_many :reservations
+
   enum :role, { user: 'user', admin: 'admin' }
 
   after_initialize :set_default_role, if: :new_record?

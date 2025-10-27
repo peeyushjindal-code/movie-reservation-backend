@@ -1,3 +1,3 @@
 class Theater < ApplicationRecord
-    has_many :screen
+    has_many :theater_screens
 end

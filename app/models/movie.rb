@@ -1,4 +1,4 @@
 class Movie < ApplicationRecord
-    has_many :show_times
-    
+    has_many :movie_languages
+    has_many :ratings
 end

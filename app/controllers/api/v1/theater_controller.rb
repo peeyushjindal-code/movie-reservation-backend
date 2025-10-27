@@ -45,7 +45,13 @@ class Api::V1::TheaterController < ApplicationController
     show_times_query = ShowTime.where("show_date = ?", params[:date])
 
     if params[:movie_id].present?
-      show_times_query.where(movie_id: params[:movie_id])
+      movie_languages = MovieLanguage.where(movie_id: params[:movie_id])
+      if movie_languages.empty?
+        # do nothing
+      else
+        movie_language_ids = movie_languages.pluck(:id)
+        show_times_query.where(movie_language_id: movie_language_ids)
+      end
     end
     
     theater_screen_ids = show_times_query.pluck(:theater_screen_id)
